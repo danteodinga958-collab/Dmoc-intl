@@ -8,6 +8,9 @@ htmlcov/
 coverage.xml
 coverage.json
 
+coverage.xml
+coverage.json
+
 
 # Virtual environments
 .venv/
