@@ -52,6 +52,23 @@ python -m coverage html -d htmlcov
 
 This repository is released under the [MIT License](LICENSE).
 
+## Test coverage
+
+Each project has a `requirements-dev.txt` file for reproducible coverage reporting. GitHub Actions runs the unit tests with branch coverage and uploads separate HTML/XML reports for each project as downloadable workflow artifacts (14-day retention).
+
+To generate a local report in any project folder:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m coverage run --branch --source=. -m unittest discover -s tests -v
+python -m coverage report --show-missing
+python -m coverage html -d htmlcov
+```
+
+## License
+
+This repository is released under the [MIT License](LICENSE).
+
 ## Scope and responsible use
 
 The evaluation dashboard reports scores supplied by human reviewers; it is not an autonomous AI judge. The trace analyzer inspects recorded events; it does not execute or replay agent actions, and an allowlist does not prove a tool action was safe. The dataset validator checks data quality without silently changing source records. Sample data is fictional and intended for demonstration.
