@@ -132,6 +132,17 @@ class AgentTraceAnalyzerTests(unittest.TestCase):
         analyze_trace_file(path)
         self.assertEqual(path.read_text(encoding="utf-8"), original)
 
+    def test_malformed_status_and_guardrail_fields_do_not_crash(self):
+        path = self.write_jsonl([
+            event("e1", "tool_call", tool_call_id="c1", tool_name="search"),
+            event("e2", "tool_result", tool_call_id="c1", tool_name="search", status=["success"]),
+            event("e3", "guardrail", decision=["deny"]),
+        ])
+        report = analyze_trace_file(path)
+        self.assertFalse(report["valid"])
+        self.assertTrue(any("'status'" in item["message"] for item in report["issues"]))
+        self.assertTrue(any("'decision'" in item["message"] for item in report["issues"]))
+
     def test_policy_validation(self):
         path = self.root / "policy.json"
         path.write_text(json.dumps({"allowed_tools": ["search", "calculator"]}), encoding="utf-8")
