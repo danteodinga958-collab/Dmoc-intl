@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 import math
-from typing import Iterable
+
+import pandas as pd
 
 DIMENSIONS = ("accuracy", "relevance", "clarity", "instruction_following")
 REQUIRED_COLUMNS = ("id", "prompt", "response", *DIMENSIONS)
@@ -18,65 +19,82 @@ class DatasetError(ValueError):
     """Raised when an uploaded evaluation dataset is invalid."""
 
 
-def validate_dataset(frame):
-    """Return a list of actionable issues; never mutate the supplied frame."""
-    issues = []
+def validate_dataset(frame: pd.DataFrame) -> list[str]:
+    """Return actionable issues without modifying the supplied DataFrame."""
+    issues: list[str] = []
     missing = [column for column in REQUIRED_COLUMNS if column not in frame.columns]
     if missing:
         return [f"Missing required column: {column}" for column in missing]
 
     if frame.empty:
-        issues.append("Dataset contains no records.")
-        return issues
+        return ["Dataset contains no records."]
 
+    # Use positional row numbers so custom or non-integer DataFrame indexes
+    # cannot break validation messages.
     ids = frame["id"].astype("string").str.strip()
-    blank_ids = ids.isna() | ids.eq("")
-    for index in frame.index[blank_ids]:
-        issues.append(f"Row {index + 2}: id is empty.")
-    duplicated = ids.notna() & ids.ne("") & ids.duplicated(keep="first")
-    for index in frame.index[duplicated]:
-        issues.append(f"Row {index + 2}: duplicate id '{ids.loc[index]}'.")
+    seen: set[str] = set()
+    for position, value in enumerate(ids.tolist(), start=2):
+        if pd.isna(value) or value == "":
+            issues.append(f"Row {position}: id is empty.")
+        elif value in seen:
+            issues.append(f"Row {position}: duplicate id '{value}'.")
+        else:
+            seen.add(value)
 
     for column in ("prompt", "response"):
         values = frame[column].astype("string")
-        empty = values.isna() | values.str.strip().eq("")
-        for index in frame.index[empty]:
-            issues.append(f"Row {index + 2}: {column} is empty.")
+        for position, value in enumerate(values.tolist(), start=2):
+            if pd.isna(value) or value.strip() == "":
+                issues.append(f"Row {position}: {column} is empty.")
 
     for column in DIMENSIONS:
-        numeric = __import__("pandas").to_numeric(frame[column], errors="coerce")
+        original = frame[column]
+        numeric = pd.to_numeric(original, errors="coerce")
         invalid = numeric.isna() | (numeric % 1 != 0) | (numeric < 1) | (numeric > 5)
-        for index in frame.index[invalid]:
-            issues.append(f"Row {index + 2}: {column} must be a whole number from 1 to 5.")
+        # Boolean values coerce to 0/1 in pandas, but are not valid rubric ratings.
+        invalid = invalid | original.map(lambda value: isinstance(value, bool))
+        for position, is_invalid in enumerate(invalid.tolist(), start=2):
+            if is_invalid:
+                issues.append(
+                    f"Row {position}: {column} must be a whole number from 1 to 5."
+                )
     return issues
 
 
 def validate_weights(weights: dict[str, float]) -> None:
-    if set(weights) != set(DIMENSIONS):
+    if not isinstance(weights, dict) or set(weights) != set(DIMENSIONS):
         raise ValueError("Weights must include all four rubric dimensions.")
-    if any(isinstance(value, bool) or not isinstance(value, (int, float))
-           or not math.isfinite(value) or value < 0 for value in weights.values()):
+    if any(
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or value < 0
+        for value in weights.values()
+    ):
         raise ValueError("Weights must be finite, non-negative numbers.")
     if sum(weights.values()) <= 0:
         raise ValueError("At least one weight must be greater than zero.")
 
 
-def add_weighted_scores(frame, weights: dict[str, float]):
+def add_weighted_scores(
+    frame: pd.DataFrame, weights: dict[str, float]
+) -> pd.DataFrame:
     """Return a scored copy; the input DataFrame remains unchanged."""
-    import pandas as pd
     validate_weights(weights)
     issues = validate_dataset(frame)
     if issues:
         raise DatasetError("Cannot score dataset:\n" + "\n".join(issues[:20]))
+
     result = frame.copy(deep=True)
-    normalized = {key: value / sum(weights.values()) for key, value in weights.items()}
+    total_weight = sum(weights.values())
+    normalized = {key: value / total_weight for key, value in weights.items()}
     result["weighted_score"] = sum(
         pd.to_numeric(result[key]) * normalized[key] for key in DIMENSIONS
     ).round(2)
     return result
 
 
-def summary_metrics(scored_frame) -> dict:
+def summary_metrics(scored_frame: pd.DataFrame) -> dict:
     if scored_frame.empty or "weighted_score" not in scored_frame:
         raise ValueError("A non-empty scored dataset is required.")
     return {
