@@ -30,6 +30,8 @@ Exit codes:
 
 The input CSV is opened read-only. The validator never fixes, deletes, reorders, or rewrites source records. Reports are written to a separate path.
 
+Example output: [sample_validation_report.json](sample_validation_report.json).
+
 ## Test
 
 ```bash
