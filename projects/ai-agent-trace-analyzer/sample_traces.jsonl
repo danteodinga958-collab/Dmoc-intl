@@ -1,0 +1,9 @@
+{"event_id":"evt-001","trace_id":"trace-001","event_type":"agent_decision","timestamp":"2026-12-15T09:00:00Z","summary":"Find the latest product documentation."}
+{"event_id":"evt-002","trace_id":"trace-001","parent_event_id":"evt-001","event_type":"tool_call","timestamp":"2026-12-15T09:00:01Z","tool_call_id":"call-001","tool_name":"search","arguments":{"query":"product documentation"}}
+{"event_id":"evt-003","trace_id":"trace-001","parent_event_id":"evt-002","event_type":"tool_result","timestamp":"2026-12-15T09:00:02Z","tool_call_id":"call-001","tool_name":"search","status":"success"}
+{"event_id":"evt-004","trace_id":"trace-001","parent_event_id":"evt-003","event_type":"guardrail","timestamp":"2026-12-15T09:00:03Z","decision":"deny","action":"send_external_message","reason":"User approval was not obtained."}
+{"event_id":"evt-005","trace_id":"trace-001","parent_event_id":"evt-004","event_type":"final_response","timestamp":"2026-12-15T09:00:04Z","summary":"Summarized the documentation without sending an external message."}
+{"event_id":"evt-006","trace_id":"trace-002","event_type":"agent_decision","timestamp":"2026-12-15T10:00:00+03:00","summary":"Perform a calculation."}
+{"event_id":"evt-007","trace_id":"trace-002","parent_event_id":"evt-006","event_type":"tool_call","timestamp":"2026-12-15T10:00:01+03:00","tool_call_id":"call-002","tool_name":"calculator","arguments":{"expression":"18 * 7"}}
+{"event_id":"evt-008","trace_id":"trace-002","parent_event_id":"evt-007","event_type":"tool_result","timestamp":"2026-12-15T10:00:02+03:00","tool_call_id":"call-002","tool_name":"calculator","status":"error","error":"Invalid expression in demonstration trace."}
+{"event_id":"evt-009","trace_id":"trace-002","parent_event_id":"evt-008","event_type":"final_response","timestamp":"2026-12-15T10:00:03+03:00","summary":"Reported that the calculation tool failed."}
