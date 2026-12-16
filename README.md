@@ -1,6 +1,16 @@
-# AI Evaluation & Data Quality Portfolio
+# AI Evaluation, Agent Reliability & Data Quality Portfolio
 
-A focused Python portfolio demonstrating practical skills in LLM response evaluation, annotation quality assurance, dataset validation, and reproducible reporting.
+![Python project tests](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/python-tests.yml/badge.svg)
+
+A focused Python portfolio demonstrating practical work across three connected areas: evaluating AI outputs, inspecting agent execution reliability, and validating the data used to train and assess AI systems.
+
+## Professional focus
+
+| Pillar | What it demonstrates |
+|---|---|
+| **AI Evaluation** | Rubric-based LLM response scoring, quality analysis, and reviewer-led evaluation workflows |
+| **Agent Reliability** | Trace integrity, tool-call analysis, policy checks, and guardrail outcome reporting |
+| **AI Engineering & Data Quality** | Python validation tools, input handling, automated tests, and reproducible reporting |
 
 ## Selected projects
 
@@ -8,19 +18,22 @@ A focused Python portfolio demonstrating practical skills in LLM response evalua
 A Streamlit application for human-led rubric scoring, input validation, weighted analysis, and downloadable evaluation reports.
 
 ### 2. [Dataset Validator](projects/dataset-validator/README.md)
-A Python validation tool for checking CSV schemas, required values, duplicate identifiers, ISO-8601 timestamps, and allowed labels without modifying source data.
+A Python validation tool for CSV schemas, required values, non-empty and unique identifiers, timezone-aware ISO-8601 timestamps, and allowed labels. It never modifies source data.
+
+### 3. [AI Agent Trace Analyzer](projects/ai-agent-trace-analyzer/README.md)
+A standard-library Python tool for inspecting JSONL agent traces, checking tool-call/result relationships, identifying tools outside an allowlist, and summarizing guardrail denials and failed tool outcomes.
 
 ## Engineering standards
 
-- Validate inputs and return actionable error messages.
-- Preserve original annotation and evaluation data.
-- Test normal cases, invalid inputs, and edge cases.
+- Validate inputs and return actionable, line- or row-specific findings.
+- Preserve original annotation, evaluation, and trace data.
+- Test normal inputs, invalid inputs, and edge cases.
 - Run automated tests with GitHub Actions on pushes and pull requests.
-- Document setup, usage, assumptions, and limitations.
+- Keep dependencies minimal and document setup, usage, assumptions, and limitations.
 
-## Scope
+## Scope and responsible use
 
-The evaluation dashboard calculates and reports scores supplied by human reviewers. It is not an autonomous AI judge. The dataset validator checks data quality without silently changing source records. Sample datasets are provided for demonstration; use anonymized, non-confidential data.
+The evaluation dashboard reports scores supplied by human reviewers; it is not an autonomous AI judge. The trace analyzer inspects recorded events; it does not execute or replay agent actions, and an allowlist does not prove a tool action was safe. The dataset validator checks data quality without silently changing source records. Sample data is fictional and intended for demonstration.
 
 ## Maintainer
 
