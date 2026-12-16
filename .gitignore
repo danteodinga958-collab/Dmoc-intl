@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local reports and secrets
+validation-report.json
+trace-analysis-report.json
+ai-evaluation-results.csv
+ai-evaluation-report.json
+.streamlit/secrets.toml
+.env
+.env.*
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
