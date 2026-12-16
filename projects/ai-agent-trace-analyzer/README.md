@@ -1,5 +1,7 @@
 # AI Agent Trace Analyzer
 
+![Python project tests](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/python-tests.yml/badge.svg)
+
 A dependency-free Python tool for inspecting JSONL agent execution traces. It focuses on agent reliability: trace integrity, tool-call/result relationships, policy compliance, guardrail outcomes, and operational failures.
 
 ## What it checks
