@@ -27,13 +27,11 @@ class AgentTraceAnalyzerTests(unittest.TestCase):
 
     def write_jsonl(self, records):
         path = self.root / "trace.jsonl"
-        path.write_text(
-            "".join(
-                record if isinstance(record, str) else json.dumps(record)
-                for record in records
-            ),
-            encoding="utf-8",
-        )
+        lines = [
+            record.rstrip("\\n") if isinstance(record, str) else json.dumps(record)
+            for record in records
+        ]
+        path.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
         return path
 
     def test_valid_tool_call_and_result(self):
