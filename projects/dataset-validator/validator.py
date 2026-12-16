@@ -18,45 +18,53 @@ def load_config(path: Path) -> dict[str, Any]:
         config = json.loads(path.read_text(encoding="utf-8"))
     except OSError as exc:
         raise ValidationInputError(f"Cannot read config '{path}': {exc}") from exc
+    except UnicodeError as exc:
+        raise ValidationInputError(f"Config '{path}' is not valid UTF-8 text.") from exc
     except json.JSONDecodeError as exc:
         raise ValidationInputError(f"Invalid JSON config: {exc.msg}.") from exc
 
     if not isinstance(config, dict):
         raise ValidationInputError("Configuration must be a JSON object.")
+
     required = config.get("required_columns", [])
     id_column = config.get("id_column")
     timestamp_column = config.get("timestamp_column")
     allowed_labels = config.get("allowed_labels", {})
 
-    if not isinstance(required, list) or any(not isinstance(x, str) for x in required):
-        raise ValidationInputError("'required_columns' must be a list of strings.")
-    if id_column is not None and not isinstance(id_column, str):
-        raise ValidationInputError("'id_column' must be a string or null.")
-    if timestamp_column is not None and not isinstance(timestamp_column, str):
-        raise ValidationInputError("'timestamp_column' must be a string or null.")
-    if not isinstance(allowed_labels, dict) or any(
-        not isinstance(k, str) or not isinstance(v, list)
-        or any(not isinstance(label, str) for label in v)
-        for k, v in allowed_labels.items()
+    if not isinstance(required, list) or any(
+        not isinstance(x, str) or not x.strip() for x in required
     ):
-        raise ValidationInputError("'allowed_labels' must map column names to string lists.")
+        raise ValidationInputError("'required_columns' must be a list of non-empty strings.")
+    if id_column is not None and (
+        not isinstance(id_column, str) or not id_column.strip()
+    ):
+        raise ValidationInputError("'id_column' must be a non-empty string or null.")
+    if timestamp_column is not None and (
+        not isinstance(timestamp_column, str) or not timestamp_column.strip()
+    ):
+        raise ValidationInputError("'timestamp_column' must be a non-empty string or null.")
+    if not isinstance(allowed_labels, dict) or any(
+        not isinstance(column, str) or not column.strip()
+        or not isinstance(labels, list)
+        or any(not isinstance(label, str) or not label.strip() for label in labels)
+        for column, labels in allowed_labels.items()
+    ):
+        raise ValidationInputError(
+            "'allowed_labels' must map non-empty column names to lists of non-empty strings."
+        )
 
-    columns = required + [x for x in (id_column, timestamp_column) if x]
-    columns += list(allowed_labels)
-    if len(columns) != len(set(columns)):
-        # Repeated columns are harmless, so normalize rather than reject.
-        required = list(dict.fromkeys(required))
-    config["required_columns"] = required
+    # Duplicate required-column names do not change validation semantics.
+    config["required_columns"] = list(dict.fromkeys(required))
     return config
 
 
 def validate_timestamp(value: str) -> bool:
-    """Return whether value is a valid ISO-8601 date or datetime."""
+    """Return whether value is an ISO-8601 date/time with an explicit timezone."""
     if not value or not value.strip():
         return False
     try:
-        datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
-        return True
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        return parsed.tzinfo is not None and parsed.utcoffset() is not None
     except ValueError:
         return False
 
@@ -76,45 +84,70 @@ def validate_csv(path: Path, config: dict[str, Any]) -> dict[str, Any]:
             if headers is None:
                 raise ValidationInputError("CSV is empty or has no header row.")
             if len(headers) != len(set(headers)):
-                issues.append({"row": 1, "column": None,
-                               "message": "Duplicate column names found in CSV header."})
+                issues.append({
+                    "row": 1, "column": None,
+                    "message": "Duplicate column names found in CSV header.",
+                })
 
             expected = set(required)
             expected.update(x for x in (id_column, timestamp_column) if x)
             expected.update(allowed_labels)
             for missing in sorted(expected - set(headers)):
-                issues.append({"row": 1, "column": missing,
-                               "message": f"Required column '{missing}' is missing."})
+                issues.append({
+                    "row": 1, "column": missing,
+                    "message": f"Required column '{missing}' is missing.",
+                })
 
-            missing_columns = expected - set(headers)
             seen_ids: dict[str, int] = {}
             row_count = 0
             for row_number, row in enumerate(reader, start=2):
                 row_count += 1
                 if None in row:
-                    issues.append({"row": row_number, "column": None,
-                                   "message": "Row contains more values than the header."})
+                    issues.append({
+                        "row": row_number, "column": None,
+                        "message": "Row contains more values than the header.",
+                    })
+
+                # Check required content separately from the identifier so it
+                # is always validated when id_column is configured, even when
+                # it is omitted from required_columns.
                 for column in required:
+                    if column == id_column:
+                        continue
                     if column in headers and not (row.get(column) or "").strip():
-                        issues.append({"row": row_number, "column": column,
-                                       "message": f"Required value '{column}' is empty."})
+                        issues.append({
+                            "row": row_number, "column": column,
+                            "message": f"Required value '{column}' is empty.",
+                        })
 
                 if id_column and id_column in headers:
                     value = (row.get(id_column) or "").strip()
-                    if value:
-                        if value in seen_ids:
-                            issues.append({
-                                "row": row_number, "column": id_column,
-                                "message": f"Duplicate identifier '{value}' (first seen on row {seen_ids[value]}).",
-                            })
-                        else:
-                            seen_ids[value] = row_number
+                    if not value:
+                        issues.append({
+                            "row": row_number, "column": id_column,
+                            "message": f"Identifier '{id_column}' is empty.",
+                        })
+                    elif value in seen_ids:
+                        issues.append({
+                            "row": row_number, "column": id_column,
+                            "message": (
+                                f"Duplicate identifier '{value}' "
+                                f"(first seen on row {seen_ids[value]})."
+                            ),
+                        })
+                    else:
+                        seen_ids[value] = row_number
 
                 if timestamp_column and timestamp_column in headers:
                     value = (row.get(timestamp_column) or "").strip()
                     if not validate_timestamp(value):
-                        issues.append({"row": row_number, "column": timestamp_column,
-                                       "message": f"Invalid or empty ISO-8601 timestamp '{value}'."})
+                        issues.append({
+                            "row": row_number, "column": timestamp_column,
+                            "message": (
+                                f"Invalid or empty timezone-aware ISO-8601 "
+                                f"timestamp '{value}'."
+                            ),
+                        })
 
                 for column, permitted in allowed_labels.items():
                     if column in headers:
@@ -122,10 +155,15 @@ def validate_csv(path: Path, config: dict[str, Any]) -> dict[str, Any]:
                         if value not in permitted:
                             issues.append({
                                 "row": row_number, "column": column,
-                                "message": f"Unexpected label '{value}'. Allowed values: {', '.join(permitted)}.",
+                                "message": (
+                                    f"Unexpected label '{value}'. Allowed values: "
+                                    f"{', '.join(permitted)}."
+                                ),
                             })
     except OSError as exc:
         raise ValidationInputError(f"Cannot read CSV '{path}': {exc}") from exc
+    except UnicodeError as exc:
+        raise ValidationInputError(f"CSV '{path}' is not valid UTF-8 text.") from exc
     except csv.Error as exc:
         raise ValidationInputError(f"CSV parsing failed: {exc}") from exc
 
@@ -150,7 +188,9 @@ def main() -> int:
             raise ValidationInputError("Report path must not overwrite the source CSV file.")
         config = load_config(args.config)
         report = validate_csv(args.input, config)
-        args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        args.report.write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8"
+        )
     except (ValidationInputError, OSError) as exc:
         parser.exit(2, f"Error: {exc}\n")
 
