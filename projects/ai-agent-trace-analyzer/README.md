@@ -54,6 +54,8 @@ Exit codes:
 
 The JSON report includes event and trace counts, tool calls and results, failed tool results, unauthorized tool attempts, guardrail denials, and line-specific issues.
 
+Example output: [sample_trace_report.json](sample_trace_report.json).
+
 ## Tests
 
 ```bash
