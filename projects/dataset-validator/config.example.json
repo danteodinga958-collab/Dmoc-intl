@@ -1,0 +1,8 @@
+{
+  "required_columns": ["record_id", "text", "label", "created_at"],
+  "id_column": "record_id",
+  "timestamp_column": "created_at",
+  "allowed_labels": {
+    "label": ["positive", "neutral", "negative"]
+  }
+}
