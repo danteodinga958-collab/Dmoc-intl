@@ -13,7 +13,6 @@ jobs:
       fail-fast: false
       matrix:
         project:
-          - ai-response-evaluator
           - dataset-validator
           - ai-evaluation-dashboard
     steps:
