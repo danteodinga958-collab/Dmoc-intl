@@ -4,10 +4,22 @@ The static portfolio site lives in this folder. It is plain HTML and CSS and doe
 
 ## Publish with GitHub Pages
 
-1. Open the repository's **Settings**.
-2. Select **Pages** in the navigation.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch `main` and folder `/docs`, then save.
-5. After GitHub Pages publishes the site, the repository settings page will show its public URL.
+A custom Actions workflow is included at [the Pages workflow](../.github/workflows/pages.yml). It deploys the contents of this folder whenever a commit changes the website.
 
-The page links to the three project folders, GitHub profile, LinkedIn profile, and the repository's automated test workflow. A CV download link is intentionally not included until a current CV file is added and approved for public sharing.
+One-time repository setting:
+
+1. Open the repository **Settings**.
+2. Select **Pages** in the left navigation.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. Return to the **Actions** tab and open **Deploy portfolio website**. Run it manually once if the latest commit did not start it automatically.
+5. After the deployment succeeds, open **Settings → Pages** and use **Visit site**.
+
+For this repository, the expected project-site address is:
+
+`https://danteodinga958-collab.github.io/Dmoc-intl/`
+
+GitHub Pages may not publish until the one-time Source setting is changed. See the [official GitHub Pages instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+## CV
+
+The downloadable CV is provided as `Daniel_M_Odinga_CV.pdf` in this folder.
