@@ -1,0 +1,6 @@
+id,prompt,response,accuracy,relevance,clarity,instruction_following
+sample-001,Explain photosynthesis,Plants use light energy to convert water and carbon dioxide into sugars and oxygen.,5,5,4,5
+sample-002,Give two benefits of exercise,Exercise supports cardiovascular health and can improve mood.,5,5,5,4
+sample-003,Summarize the water cycle,Water evaporates condenses into clouds and returns as precipitation.,4,5,5,5
+sample-004,Define renewable energy,Renewable energy comes from sources naturally replenished such as sunlight and wind.,5,4,5,5
+sample-005,Explain what a database index does,A database index can help retrieve records more efficiently.,4,5,4,4
