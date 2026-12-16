@@ -5,14 +5,15 @@ A standard-library-only CSV validation tool designed for annotation and machine-
 ## Checks performed
 
 - Required columns and non-empty required values
+- Non-empty identifiers whenever `id_column` is configured, even when it is not repeated in `required_columns`
 - Duplicate identifiers (all occurrences after the first are reported)
-- Timestamp parsing using ISO-8601, including timezone offsets
+- Timezone-aware ISO-8601 timestamps, including timezone offsets and UTC (`Z`)
 - Allowed label values configured per column
-- CSV read errors and malformed configuration
+- Duplicate column headers, malformed rows, CSV read errors, and invalid configuration
 
 ## Configure
 
-Copy `config.example.json` and adjust the column names and label sets for your dataset.
+Copy `config.example.json` and adjust the column names and label sets for your dataset. When you set `id_column`, that column must exist and every record must contain a non-empty identifier. If `timestamp_column` is configured, every timestamp must include a timezone.
 
 ## Run
 
