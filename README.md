@@ -23,6 +23,10 @@ A Python validation tool for CSV schemas, required values, non-empty and unique 
 ### 3. [AI Agent Trace Analyzer](projects/ai-agent-trace-analyzer/README.md)
 A standard-library Python tool for inspecting JSONL agent traces, checking tool-call/result relationships, identifying tools outside an allowlist, and summarizing guardrail denials and failed tool outcomes.
 
+## Portfolio website
+
+A responsive static portfolio site is prepared in [`docs/`](docs/README.md). Follow the GitHub Pages publishing steps in that folder to make it public; the site is not live until Pages is enabled in repository settings.
+
 ## Engineering standards
 
 - Validate inputs and return actionable, line- or row-specific findings.
