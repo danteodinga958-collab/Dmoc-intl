@@ -15,6 +15,7 @@ jobs:
         project:
           - ai-response-evaluator
           - dataset-validator
+          - ai-evaluation-dashboard
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -22,6 +23,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install project dependencies when required
+        working-directory: projects/${{ matrix.project }}
+        run: |
+          if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
       - name: Run unit tests
         working-directory: projects/${{ matrix.project }}
         run: python -m unittest discover -s tests -v
