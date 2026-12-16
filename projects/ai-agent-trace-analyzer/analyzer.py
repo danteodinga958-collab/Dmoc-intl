@@ -158,7 +158,7 @@ def analyze_trace_file(
                     status = event.get("status")
                     if not _non_empty_string(tool_call_id):
                         add_issue(line_number, "'tool_call_id' is required for tool_result events.")
-                    if status not in TOOL_RESULT_STATUSES:
+                    if not isinstance(status, str) or status not in TOOL_RESULT_STATUSES:
                         add_issue(
                             line_number,
                             "'status' for tool_result must be one of: "
@@ -176,7 +176,7 @@ def analyze_trace_file(
 
                 elif event_type == "guardrail":
                     decision = event.get("decision")
-                    if decision not in GUARDRAIL_DECISIONS:
+                    if not isinstance(decision, str) or decision not in GUARDRAIL_DECISIONS:
                         add_issue(
                             line_number,
                             "'decision' for guardrail must be 'allow' or 'deny'.",
@@ -221,7 +221,8 @@ def analyze_trace_file(
     for result_id, (result_line, result_event) in tool_results.items():
         if result_id not in tool_calls:
             add_issue(result_line, f"Tool result references unknown tool_call_id '{result_id}'.")
-        if result_event.get("status") in {"error", "failed"}:
+        result_status = result_event.get("status")
+        if isinstance(result_status, str) and result_status in {"error", "failed"}:
             failed_results += 1
 
     summary = {
