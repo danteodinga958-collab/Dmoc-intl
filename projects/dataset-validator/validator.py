@@ -146,6 +146,8 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
+        if args.input.resolve() == args.report.resolve():
+            raise ValidationInputError("Report path must not overwrite the source CSV file.")
         config = load_config(args.config)
         report = validate_csv(args.input, config)
         args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
