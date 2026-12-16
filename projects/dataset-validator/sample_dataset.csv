@@ -1,0 +1,4 @@
+record_id,text,label,created_at
+row-001,"The service was excellent.",positive,2026-11-10T09:30:00Z
+row-002,"Delivery was delayed.",negative,2026-11-10T10:15:00+03:00
+row-003,"The product is acceptable.",neutral,2026-11-10T11:00:00Z
