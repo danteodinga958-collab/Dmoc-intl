@@ -137,6 +137,8 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
+        if args.input.resolve() == args.output.resolve():
+            raise EvaluationError("Output report must not overwrite the input JSONL file.")
         report = evaluate_records(load_jsonl(args.input))
         args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     except (EvaluationError, ValueError, OSError) as exc:
