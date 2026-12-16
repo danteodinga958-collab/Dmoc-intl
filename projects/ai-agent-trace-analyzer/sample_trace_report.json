@@ -1,0 +1,15 @@
+{
+  "file": "sample_traces.jsonl",
+  "valid": true,
+  "issue_count": 0,
+  "summary": {
+    "total_events": 9,
+    "trace_count": 2,
+    "tool_call_count": 2,
+    "tool_result_count": 2,
+    "failed_tool_result_count": 1,
+    "unauthorized_tool_call_count": 0,
+    "denied_guardrail_count": 1
+  },
+  "issues": []
+}
