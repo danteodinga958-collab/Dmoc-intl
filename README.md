@@ -9,3 +9,5 @@ This repository also contains two documented Python tools focused on AI quality 
 - [Dataset Validator](projects/dataset-validator/README.md) — checks CSV schemas, required values, duplicate identifiers, ISO-8601 timestamps, and allowed labels without modifying source data.
 
 Both projects use the Python standard library and include automated unit tests. See each project README for setup and usage instructions.
+
+Continuous integration runs the unit tests for both Python tools on pushes and pull requests.
