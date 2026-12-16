@@ -1,30 +1,26 @@
-# AI & Data Quality Engineering Portfolio
+# AI Evaluation & Data Quality Portfolio
 
-A practical Python portfolio focused on reliable AI evaluation workflows, annotation data quality, and transparent reporting.
+A focused Python portfolio demonstrating practical skills in LLM response evaluation, annotation quality assurance, dataset validation, and reproducible reporting.
 
-## Featured projects
+## Selected projects
 
-| Project | What it demonstrates |
-|---|---|
-| [AI Response Evaluation Dashboard](projects/ai-evaluation-dashboard/README.md) | Human-led rubric scoring, validation, weighted analytics, and CSV/JSON reporting with Streamlit. |
-| [AI Response Evaluator](projects/ai-response-evaluator/README.md) | Validating structured evaluation records and generating reproducible weighted reports from JSONL. |
-| [Dataset Validator](projects/dataset-validator/README.md) | Checking CSV schemas, required values, duplicate IDs, ISO-8601 timestamps, and allowed labels without modifying source data. |
+### 1. [AI Response Evaluation Dashboard](projects/ai-evaluation-dashboard/README.md)
+A Streamlit application for human-led rubric scoring, input validation, weighted analysis, and downloadable evaluation reports.
 
-## Engineering practices
+### 2. [Dataset Validator](projects/dataset-validator/README.md)
+A Python validation tool for checking CSV schemas, required values, duplicate identifiers, ISO-8601 timestamps, and allowed labels without modifying source data.
 
-- Explicit input validation and actionable error messages.
-- Original annotation and evaluation data are not silently changed.
-- Unit tests cover valid inputs, invalid values, and edge cases.
-- GitHub Actions runs each project's test suite on pushes and pull requests to `main`.
-- Each project documents its scope, setup, sample data, and limitations.
+## Engineering standards
 
-## Quick start
+- Validate inputs and return actionable error messages.
+- Preserve original annotation and evaluation data.
+- Test normal cases, invalid inputs, and edge cases.
+- Run automated tests with GitHub Actions on pushes and pull requests.
+- Document setup, usage, assumptions, and limitations.
 
-Each project is self-contained. Open its README for installation and usage instructions. The first two tools use the Python standard library; the dashboard uses Streamlit and pandas.
+## Scope
 
-## Scope and responsible evaluation
-
-The evaluation tools calculate and report scores supplied by human reviewers. They do not independently establish factual correctness or claim to be autonomous AI judges. Use anonymized, non-confidential sample data when demonstrating the projects.
+The evaluation dashboard calculates and reports scores supplied by human reviewers. It is not an autonomous AI judge. The dataset validator checks data quality without silently changing source records. Sample datasets are provided for demonstration; use anonymized, non-confidential data.
 
 ## Maintainer
 
