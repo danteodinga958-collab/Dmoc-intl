@@ -40,6 +40,7 @@ class EvaluationTests(unittest.TestCase):
 
     def test_fractional_score_is_rejected(self):
         frame = sample_frame()
+        frame["accuracy"] = frame["accuracy"].astype(float)
         frame.loc[0, "accuracy"] = 4.5
         self.assertTrue(any("whole number" in x for x in validate_dataset(frame)))
 
