@@ -63,7 +63,8 @@ col3.metric("Highest score", f"{scored['weighted_score'].max():.2f} / 5")
 
 st.subheader("Rubric dimension averages")
 averages = pd.Series(metrics["dimension_averages"], name="Average score")
-st.bar_chart(averages, y="Average score", y_min=0, y_max=5)
+averages_frame = averages.rename_axis("Dimension").reset_index()
+st.bar_chart(averages_frame, x="Dimension", y="Average score")
 
 st.subheader("Response-level results")
 minimum, maximum = st.slider("Filter by weighted score", 1.0, 5.0, (1.0, 5.0), 0.1)
