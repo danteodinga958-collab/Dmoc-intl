@@ -12,22 +12,38 @@ A practical Python portfolio covering three connected areas: AI response evaluat
 | **Agent Reliability** | Trace integrity, tool-call analysis, policy checks, and guardrail outcome reporting |
 | **AI Engineering & Data Quality** | Python validation tools, input handling, automated tests, and reproducible reporting |
 
+## Project screenshots
+
+These images are captured from the running application and real sample-data command-line runs by the [project screenshot workflow](.github/workflows/project-screenshots.yml).
+
+### AI Response Evaluation Dashboard
+
+![AI Response Evaluation Dashboard](docs/screenshots/ai-evaluation-dashboard.png)
+
+### Dataset Validator
+
+![Dataset Validator command-line output](docs/screenshots/dataset-validator-cli.png)
+
+### AI Agent Trace Analyzer
+
+![AI Agent Trace Analyzer command-line output](docs/screenshots/ai-agent-trace-analyzer-cli.png)
+
 ## Featured projects
 
 ### 1. [AI Response Evaluation Dashboard](projects/ai-evaluation-dashboard/README.md)
 A Streamlit application for human-led rubric scoring, input validation, weighted analysis, and downloadable evaluation reports.
 
 ### 2. [Dataset Validator](projects/dataset-validator/README.md)
-A Python utility for validating CSV schemas, required values, unique identifiers, timezone-aware ISO-8601 timestamps, and allowed labels. It preserves the original source data.
+A Python utility for validating CSV schemas, required values, non-empty and unique identifiers, timezone-aware ISO-8601 timestamps, and allowed labels. It preserves the original source data.
 
 ### 3. [AI Agent Trace Analyzer](projects/ai-agent-trace-analyzer/README.md)
 A standard-library Python tool for inspecting JSONL agent traces, checking tool-call/result relationships, identifying tools outside an allowlist, and summarizing guardrail denials and failed tool outcomes.
 
 ## Portfolio website
 
-The responsive static portfolio website is prepared in [`docs/`](docs/README.md). Its publishing workflow is available in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+A responsive static portfolio website is prepared in [docs/](docs/README.md). To publish it, enable GitHub Pages using **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main → Folder: /docs → Save**.
 
-**Publishing status:** GitHub Pages is not enabled yet. After selecting **Settings → Pages → Build and deployment → Source: GitHub Actions**, run the **Deploy portfolio website** workflow. The intended site address is [https://danteodinga958-collab.github.io/Dmoc-intl/](https://danteodinga958-collab.github.io/Dmoc-intl/); it should be treated as unavailable until deployment succeeds.
+The expected website address is [https://danteodinga958-collab.github.io/Dmoc-intl/](https://danteodinga958-collab.github.io/Dmoc-intl/). It is not live until Pages is enabled and GitHub publishes the site.
 
 ## CV
 
@@ -45,6 +61,16 @@ The responsive static portfolio website is prepared in [`docs/`](docs/README.md)
 
 The GitHub Actions workflow tests all three projects and generates branch-coverage reports. XML and HTML reports are uploaded as downloadable workflow artifacts with 14-day retention.
 
+The latest successful test run is [run #50108085900](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50108085900):
+
+| Project | Coverage |
+|---|---:|
+| AI Response Evaluation Dashboard | 64% |
+| AI Agent Trace Analyzer | 80% |
+| Dataset Validator | 77% |
+
+Download the reports: [Dashboard coverage](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50108085900/artifacts/17141672501) · [Agent trace coverage](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50108085900/artifacts/17139194648) · [Dataset validator coverage](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50108085900/artifacts/17139319670).
+
 To generate a local report from any project directory:
 
 ```bash
@@ -53,18 +79,6 @@ python -m coverage run --branch --source=. -m unittest discover -s tests -v
 python -m coverage report --show-missing
 python -m coverage html -d htmlcov
 ```
-
-## Test coverage
-
-The latest successful coverage run measured combined line/branch coverage with `coverage.py` and uploaded separate HTML/XML reports for each project:
-
-| Project | Coverage |
-|---|---:|
-| AI Response Evaluation Dashboard | 64% |
-| AI Agent Trace Analyzer | 80% |
-| Dataset Validator | 77% |
-
-[Open the latest successful workflow run](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50106837238): [Dashboard report](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50106837238/artifacts/17141422438) · [Agent trace report](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50106837238/artifacts/17140986511) · [Dataset validator report](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50106837238/artifacts/17139274442). Artifacts are retained for 14 days.
 
 ## License
 
