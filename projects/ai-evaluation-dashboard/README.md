@@ -27,19 +27,19 @@ flowchart TD
 
 This dashboard calculates and visualizes scores entered by a human reviewer. It does not independently determine factual accuracy or generate model judgments. Keep evaluation data anonymized and do not upload confidential information.
 
-## Local setup
+## Run locally
 
-Python 3.10+ is recommended.
+Python 3.10+ is recommended. From the repository root:
 
 ```bash
 python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
+python -m pip install -r projects/ai-evaluation-dashboard/requirements.txt
+streamlit run projects/ai-evaluation-dashboard/app.py
 ```
 
-Open the local URL printed by Streamlit. Use **Load sample data** to explore the dashboard without preparing a file.
+The sample CSV is resolved relative to the app file, so the same command works locally and in hosted deployment environments. Use **Load sample data** to explore the dashboard without preparing a file.
 
 ## Deploy with Streamlit Community Cloud
 
