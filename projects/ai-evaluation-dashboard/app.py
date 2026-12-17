@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from io import BytesIO
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
@@ -27,7 +27,7 @@ with st.sidebar:
 if "evaluation_data" not in st.session_state:
     st.session_state.evaluation_data = None
 if use_sample:
-    st.session_state.evaluation_data = pd.read_csv("sample_evaluations.csv")
+    st.session_state.evaluation_data = pd.read_csv(Path(__file__).resolve().parent / "sample_evaluations.csv")
 if uploaded is not None:
     try:
         st.session_state.evaluation_data = pd.read_csv(uploaded)
