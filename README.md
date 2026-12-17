@@ -64,7 +64,7 @@ The latest successful coverage run measured combined line/branch coverage with `
 | AI Agent Trace Analyzer | 80% |
 | Dataset Validator | 77% |
 
-[Open the successful workflow run and download the coverage artifacts](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50106651120). Artifacts are retained for 14 days.
+[Open the latest successful workflow run](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50106837238): [Dashboard report](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50106837238/artifacts/17141422438) · [Agent trace report](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50106837238/artifacts/17140986511) · [Dataset validator report](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50106837238/artifacts/17139274442). Artifacts are retained for 14 days.
 
 ## License
 
