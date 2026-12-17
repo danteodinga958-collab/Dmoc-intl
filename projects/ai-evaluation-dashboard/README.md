@@ -1,5 +1,8 @@
 # AI Response Evaluation Dashboard
 
+
+![AI Response Evaluation Dashboard](../../docs/screenshots/ai-evaluation-dashboard.png)
+
 A Streamlit application for reviewing AI-generated responses with a transparent, configurable human-scoring rubric.
 
 ## Features
