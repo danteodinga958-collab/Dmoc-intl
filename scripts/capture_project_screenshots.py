@@ -93,6 +93,8 @@ pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#b7e5d4;font-size
 
 def main() -> int:
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    log_path = OUTPUT / "streamlit.log"
+    log_handle = log_path.open("w", encoding="utf-8")
     process = subprocess.Popen(
         [
             sys.executable, "-m", "streamlit", "run", str(APP_DIR / "app.py"),
@@ -100,12 +102,17 @@ def main() -> int:
             "--server.headless=true", "--browser.gatherUsageStats=false",
         ],
         cwd=ROOT,
-        stdout=subprocess.PIPE,
+        stdout=log_handle,
         stderr=subprocess.STDOUT,
         text=True,
     )
     try:
-        wait_for_server()
+        try:
+            wait_for_server()
+        except RuntimeError as exc:
+            log_handle.flush()
+            details = log_path.read_text(encoding="utf-8", errors="replace")
+            raise RuntimeError(f"{exc} Streamlit log:\\n{details[-6000:]}") from exc
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True)
             page = browser.new_page(
@@ -173,6 +180,8 @@ def main() -> int:
             process.wait(timeout=10)
         except subprocess.TimeoutExpired:
             process.kill()
+        log_handle.close()
+        log_path.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
