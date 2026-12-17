@@ -21,9 +21,10 @@ See the [official GitHub Pages publishing-source guide](https://docs.github.com/
 ## Included content
 
 - Responsive portfolio website (`index.html` and `styles.css`).
+- Actual project screenshots in `screenshots/`, generated from the running dashboard and sample CLI runs.
 - Links to the three focused Python projects.
 - Downloadable CV: [Daniel_M_Odinga_CV.pdf](Daniel_M_Odinga_CV.pdf).
-- GitHub Actions test-status badge and links to project documentation.
+- GitHub Actions test-status badge and project documentation.
 
 ## Update the website
 
