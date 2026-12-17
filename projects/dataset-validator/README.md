@@ -1,5 +1,8 @@
 # Dataset Validator
 
+
+![Dataset Validator command-line report](../../docs/screenshots/dataset-validator-cli.png)
+
 A standard-library-only CSV validation tool designed for annotation and machine-learning datasets.
 
 ## Checks performed
