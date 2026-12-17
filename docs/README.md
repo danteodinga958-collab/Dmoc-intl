@@ -4,22 +4,27 @@ The static portfolio site lives in this folder. It is plain HTML and CSS and doe
 
 ## Publish with GitHub Pages
 
-A custom Actions workflow is included at [the Pages workflow](../.github/workflows/pages.yml). It deploys the contents of this folder whenever a commit changes the website.
-
-One-time repository setting:
+Because the site is static, use the built-in branch publishing source:
 
 1. Open the repository **Settings**.
 2. Select **Pages** in the left navigation.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. Return to the **Actions** tab and open **Deploy portfolio website**. Run it manually once if the latest commit did not start it automatically.
-5. After the deployment succeeds, open **Settings → Pages** and use **Visit site**.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+4. Select branch **main** and folder **/docs**.
+5. Click **Save**. GitHub will publish the website and show the public URL on this page.
 
-For this repository, the expected project-site address is:
+The expected project-site address is:
 
 `https://danteodinga958-collab.github.io/Dmoc-intl/`
 
-GitHub Pages may not publish until the one-time Source setting is changed. See the [official GitHub Pages instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+See the [official GitHub Pages publishing-source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). GitHub Pages sites are public, so review all files in `/docs` before enabling publication.
 
-## CV
+## Included content
 
-The downloadable CV is provided as `Daniel_M_Odinga_CV.pdf` in this folder.
+- Responsive portfolio website (`index.html` and `styles.css`).
+- Links to the three focused Python projects.
+- Downloadable CV: [Daniel_M_Odinga_CV.pdf](Daniel_M_Odinga_CV.pdf).
+- GitHub Actions test-status badge and links to project documentation.
+
+## Update the website
+
+Edit the files in `docs/` and push the changes to `main`. GitHub Pages republishes the `/docs` folder automatically.
