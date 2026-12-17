@@ -54,6 +54,18 @@ python -m coverage report --show-missing
 python -m coverage html -d htmlcov
 ```
 
+## Test coverage
+
+The latest successful coverage run measured combined line/branch coverage with `coverage.py` and uploaded separate HTML/XML reports for each project:
+
+| Project | Coverage |
+|---|---:|
+| AI Response Evaluation Dashboard | 64% |
+| AI Agent Trace Analyzer | 80% |
+| Dataset Validator | 77% |
+
+[Open the successful workflow run and download the coverage artifacts](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50106651120). Artifacts are retained for 14 days.
+
 ## License
 
 This repository is released under the [MIT License](LICENSE).
@@ -65,4 +77,4 @@ The evaluation dashboard reports scores entered by human reviewers; it is not an
 ## Maintainer
 
 **Daniel M. Odinga**  
-[GitHub profile](https://github.com/danteodinga958-collab) · [LinkedIn](https://linkedin.com/in/daniel-odinga-6820b9362)
+[GitHub profile](https://github.com/danteodinga958-collab) · [LinkedIn](https://linkedin.com/in/daniel-odinga-6820b9362) · [Download CV (PDF)](docs/Daniel_M_Odinga_CV.pdf)
