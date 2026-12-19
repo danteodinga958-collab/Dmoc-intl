@@ -9,7 +9,6 @@ on:
       - "projects/ai-evaluation-dashboard/**"
       - "projects/dataset-validator/**"
       - "projects/ai-agent-trace-analyzer/**"
-      - "projects/inter-annotator-agreement-analyzer/**"
   workflow_dispatch:
 
 permissions:
