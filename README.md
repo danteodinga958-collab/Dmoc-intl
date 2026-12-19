@@ -1,6 +1,6 @@
 # AI Evaluation & Data Quality Engineering Portfolio
 
-[![Python project tests](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/python-tests.yml/badge.svg)](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/python-tests.yml) [![Project walkthroughs](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/project-demos.yml/badge.svg)](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/project-demos.yml)
+[![Python project tests](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/python-tests.yml/badge.svg)](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/python-tests.yml) [![Deploy portfolio website](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/deploy-pages.yml/badge.svg)](https://danteodinga958-collab.github.io/Dmoc-intl/) [![Project walkthroughs](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/project-demos.yml/badge.svg)](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/project-demos.yml)
 
 A focused set of Python tools for reviewing AI responses, validating annotation data, inspecting agent executions, and measuring consistency between human reviewers. Each project includes sample inputs, reproducible commands, automated tests, and clearly documented limitations.
 

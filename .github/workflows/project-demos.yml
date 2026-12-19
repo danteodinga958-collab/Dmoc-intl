@@ -57,10 +57,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
           git add docs/demos/*.mp4 docs/demos/*-poster.png docs/screenshots/inter-annotator-agreement-cli.png
           if git diff --cached --quiet; then
             echo "Walkthrough media is unchanged."
           else
             git commit -m "Add project walkthrough videos and posters"
-            git push
+            git rebase origin/main
+            git push origin main
           fi
