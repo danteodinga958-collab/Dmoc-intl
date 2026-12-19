@@ -1,5 +1,9 @@
 # Dataset Validator
 
+![Dataset Validator sample output](../../docs/screenshots/dataset-validator-cli.png)
+
+**Short walkthrough:** [Watch the MP4 demonstration](../../docs/demos/dataset-validator.mp4) · [View poster](../../docs/demos/dataset-validator-poster.png)
+
 
 ![Dataset Validator command-line report](../../docs/screenshots/dataset-validator-cli.png)
 
