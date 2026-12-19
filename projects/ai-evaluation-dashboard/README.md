@@ -1,5 +1,9 @@
 # AI Response Evaluation Dashboard
 
+![AI Response Evaluation Dashboard sample output](../../docs/screenshots/ai-evaluation-dashboard.png)
+
+**Short walkthrough:** [Watch the MP4 demonstration](../../docs/demos/ai-evaluation-dashboard.mp4) · [View poster](../../docs/demos/ai-evaluation-dashboard-poster.png)
+
 
 ![AI Response Evaluation Dashboard](../../docs/screenshots/ai-evaluation-dashboard.png)
 
