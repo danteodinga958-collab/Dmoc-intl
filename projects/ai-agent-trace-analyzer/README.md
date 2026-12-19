@@ -1,5 +1,9 @@
 # AI Agent Trace Analyzer
 
+![AI Agent Trace Analyzer sample output](../../docs/screenshots/ai-agent-trace-analyzer-cli.png)
+
+**Short walkthrough:** [Watch the MP4 demonstration](../../docs/demos/ai-agent-trace-analyzer.mp4) · [View poster](../../docs/demos/ai-agent-trace-analyzer-poster.png)
+
 
 ![AI Agent Trace Analyzer command-line report](../../docs/screenshots/ai-agent-trace-analyzer-cli.png)
 
