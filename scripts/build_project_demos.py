@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = ROOT / "projects"
 SHOTS = ROOT / "docs" / "screenshots"
 DEMOS = ROOT / "docs" / "demos"
-W, H, FPS = 1280, 720, 24
+W, H, FPS = 1280, 720, 12
 BG, PANEL, TEXT, MUTED, ACCENT, BLUE = (
     "#0b1220", "#14243a", "#edf3fa", "#a8b7c9", "#65d6bd", "#88a9ff"
 )
@@ -120,7 +120,8 @@ def draw_slide(project, scene, frame_index, total_frames):
 
 
 def create_video(project):
-    total = len(project["scenes"]) * 3 * FPS
+    seconds_per_scene = 2
+    total = len(project["scenes"]) * seconds_per_scene * FPS
     temporary = DEMOS / (".frames-" + project["slug"])
     if temporary.exists():
         shutil.rmtree(temporary)
@@ -129,7 +130,7 @@ def create_video(project):
     output = DEMOS / (project["slug"] + ".mp4")
 
     for frame_no in range(total):
-        scene_no = min(len(project["scenes"]) - 1, frame_no // (3 * FPS))
+        scene_no = min(len(project["scenes"]) - 1, frame_no // (seconds_per_scene * FPS))
         frame = draw_slide(project, project["scenes"][scene_no], frame_no, total)
         frame.save(temporary / f"frame_{frame_no:04d}.png", optimize=True)
         if frame_no == 0:
