@@ -1,31 +1,31 @@
 # Portfolio website
 
-The static portfolio site lives in this folder. It is plain HTML and CSS and does not require a build step.
+The static portfolio site is built with plain HTML and CSS. It has no build step or JavaScript framework.
 
 ## Publish with GitHub Pages
 
-Because the site is static, use the built-in branch publishing source:
-
 1. Open the repository **Settings**.
 2. Select **Pages** in the left navigation.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select branch **main** and folder **/docs**.
-5. Click **Save**. GitHub will publish the website and show the public URL on this page.
+5. Save. GitHub will show the published address on the Pages settings screen.
 
 The expected project-site address is:
 
 `https://danteodinga958-collab.github.io/Dmoc-intl/`
 
-See the [official GitHub Pages publishing-source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). GitHub Pages sites are public, so review all files in `/docs` before enabling publication.
+The website is not considered live until GitHub Pages reports a successful deployment.
 
-## Included content
+## Included material
 
-- Responsive portfolio website (`index.html` and `styles.css`).
-- Actual project screenshots in `screenshots/`, generated from the running dashboard and sample CLI runs.
-- Links to the three focused Python projects.
-- Downloadable CV: [Daniel_M_Odinga_CV.pdf](Daniel_M_Odinga_CV.pdf).
-- GitHub Actions test-status badge and project documentation.
+- Responsive project portfolio in `index.html` and `styles.css`.
+- A source-controlled SVG architecture diagram in `media/`.
+- Screenshots captured from the running dashboard and real sample CLI executions in `screenshots/`.
+- Four short silent MP4 project walkthroughs and their poster images in `demos/`.
+- Links to the project source, tests, and GitHub Actions workflows.
 
-## Update the website
+## Regenerate media
 
-Edit the files in `docs/` and push the changes to `main`. GitHub Pages republishes the `/docs` folder automatically.
+The [project demo workflow](../.github/workflows/project-demos.yml) runs the sample workflows and creates MP4 walkthroughs. The [screenshot workflow](../.github/workflows/project-screenshots.yml) captures application and CLI output.
+
+To update the site, edit files in `docs/` and push to `main`. Once Pages is enabled, GitHub republishes the `/docs` folder.
