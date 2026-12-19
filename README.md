@@ -1,94 +1,97 @@
-# AI Evaluation, Agent Reliability & Data Quality Portfolio
+# AI Evaluation & Data Quality Engineering Portfolio
 
-![Python project tests](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/python-tests.yml/badge.svg)
+[![Python project tests](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/python-tests.yml/badge.svg)](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/python-tests.yml) [![Project walkthroughs](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/project-demos.yml/badge.svg)](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/project-demos.yml)
 
-A practical Python portfolio covering three connected areas: AI response evaluation, agent reliability analysis, and dataset quality validation.
+A focused set of Python tools for reviewing AI responses, validating annotation data, inspecting agent executions, and measuring consistency between human reviewers. Each project includes sample inputs, reproducible commands, automated tests, and clearly documented limitations.
 
-## Professional focus
+## How the projects fit together
 
-| Area | Demonstrated work |
-|---|---|
-| **AI Evaluation** | Rubric-based response scoring, quality analysis, and human-review workflows |
-| **Agent Reliability** | Trace integrity, tool-call analysis, policy checks, and guardrail outcome reporting |
-| **AI Engineering & Data Quality** | Python validation tools, input handling, automated tests, and reproducible reporting |
+![Architecture of the portfolio projects](docs/media/project-architecture.svg)
+
+The tools cover four related quality questions: are model responses reviewed consistently, is the source data structurally sound, can recorded agent behaviour be inspected, and are two annotators applying labels consistently?
+
+## Project walkthroughs
+
+Short, silent walkthrough videos are generated from the running dashboard and the projects' real sample-data workflows. Each explains the purpose, input, checks, and output.
+
+| Project | Demonstration | Source and documentation |
+|---|---|---|
+| AI Response Evaluation Dashboard | [Watch MP4](docs/demos/ai-evaluation-dashboard.mp4) · [Poster](docs/demos/ai-evaluation-dashboard-poster.png) | [Open project](projects/ai-evaluation-dashboard/README.md) |
+| Dataset Validator | [Watch MP4](docs/demos/dataset-validator.mp4) · [Poster](docs/demos/dataset-validator-poster.png) | [Open project](projects/dataset-validator/README.md) |
+| AI Agent Trace Analyzer | [Watch MP4](docs/demos/ai-agent-trace-analyzer.mp4) · [Poster](docs/demos/ai-agent-trace-analyzer-poster.png) | [Open project](projects/ai-agent-trace-analyzer/README.md) |
+| Inter-Annotator Agreement Analyzer | [Watch MP4](docs/demos/inter-annotator-agreement-analyzer.mp4) · [Poster](docs/demos/inter-annotator-agreement-analyzer-poster.png) | [Open project](projects/inter-annotator-agreement-analyzer/README.md) |
 
 ## Project screenshots
 
-These images are captured from the running application and real sample-data command-line runs by the [project screenshot workflow](.github/workflows/project-screenshots.yml).
-
 ### AI Response Evaluation Dashboard
-
 ![AI Response Evaluation Dashboard](docs/screenshots/ai-evaluation-dashboard.png)
 
 ### Dataset Validator
-
-![Dataset Validator command-line output](docs/screenshots/dataset-validator-cli.png)
+![Dataset Validator sample output](docs/screenshots/dataset-validator-cli.png)
 
 ### AI Agent Trace Analyzer
+![AI Agent Trace Analyzer sample output](docs/screenshots/ai-agent-trace-analyzer-cli.png)
 
-![AI Agent Trace Analyzer command-line output](docs/screenshots/ai-agent-trace-analyzer-cli.png)
+### Inter-Annotator Agreement Analyzer
+![Inter-Annotator Agreement sample output](docs/screenshots/inter-annotator-agreement-cli.png)
 
-## Featured projects
+## The projects
 
 ### 1. [AI Response Evaluation Dashboard](projects/ai-evaluation-dashboard/README.md)
-A Streamlit application for human-led rubric scoring, input validation, weighted analysis, and downloadable evaluation reports.
+A Streamlit application for human-led rubric scoring, dataset checks, normalized weighted analysis, and downloadable CSV and JSON reports. Scores are entered by reviewers; the dashboard is not an autonomous AI judge.
 
 ### 2. [Dataset Validator](projects/dataset-validator/README.md)
-A Python utility for validating CSV schemas, required values, non-empty and unique identifiers, timezone-aware ISO-8601 timestamps, and allowed labels. It preserves the original source data.
+A standard-library Python utility for checking CSV schemas, required values, identifiers, timezone-aware ISO-8601 timestamps, allowed labels, malformed rows, and duplicate headers. It never silently edits the source file.
 
 ### 3. [AI Agent Trace Analyzer](projects/ai-agent-trace-analyzer/README.md)
-A standard-library Python tool for inspecting JSONL agent traces, checking tool-call/result relationships, identifying tools outside an allowlist, and summarizing guardrail denials and failed tool outcomes.
+A standard-library Python tool for inspecting JSONL traces, event relationships, tool-call/result integrity, configured tool allowlists, guardrail outcomes, and failed tool results. It analyzes recorded events; it does not execute agent actions.
 
-## Portfolio website
+### 4. [Inter-Annotator Agreement Analyzer](projects/inter-annotator-agreement-analyzer/README.md)
+A lightweight Python CLI for paired categorical labels. It calculates percent agreement and Cohen's kappa, produces a confusion matrix, and lists disputed items for human review.
 
-A responsive static portfolio website is prepared in [docs/](docs/README.md). To publish it, enable GitHub Pages using **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main → Folder: /docs → Save**.
+## Run a project
 
-The expected website address is [https://danteodinga958-collab.github.io/Dmoc-intl/](https://danteodinga958-collab.github.io/Dmoc-intl/). It is not live until Pages is enabled and GitHub publishes the site.
+```bash
+git clone https://github.com/danteodinga958-collab/Dmoc-intl.git
+cd Dmoc-intl
+```
 
-## CV
+Each project has its own README with setup and run instructions. The sample datasets are fictional and can be used without private information.
 
-[Download Daniel M. Odinga's CV (PDF)](docs/Daniel_M_Odinga_CV.pdf)
+## Automated testing and coverage
+
+GitHub Actions runs the unit tests for all four projects on pushes and pull requests. Branch-coverage reports are uploaded as downloadable workflow artifacts.
+
+- [Python test workflow](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/python-tests.yml)
+- [Project walkthrough build](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/project-demos.yml)
+- [Screenshot capture workflow](https://github.com/danteodinga958-collab/Dmoc-intl/actions/workflows/project-screenshots.yml)
+- [All workflow runs](https://github.com/danteodinga958-collab/Dmoc-intl/actions)
 
 ## Engineering standards
 
-- Validate inputs and return actionable, row- or line-specific findings.
+- Validate input structure and values before analysis.
 - Preserve original annotation, evaluation, and trace data.
-- Test normal inputs, invalid inputs, and edge cases.
-- Run automated tests with GitHub Actions on pushes and pull requests.
-- Keep dependencies minimal and document setup, usage, assumptions, and limitations.
+- Return actionable, row- or line-specific findings.
+- Test normal cases, malformed input, and edge cases.
+- Keep dependencies small and document assumptions and limitations.
+- Separate measured results from interpretations requiring human judgment.
 
-## Automated tests and coverage
+## Repository structure
 
-The GitHub Actions workflow tests all three projects and generates branch-coverage reports. XML and HTML reports are uploaded as downloadable workflow artifacts with 14-day retention.
-
-The latest successful test run is [run #50108589920](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50108589920):
-
-| Project | Coverage |
-|---|---:|
-| AI Response Evaluation Dashboard | 64% |
-| AI Agent Trace Analyzer | 80% |
-| Dataset Validator | 77% |
-
-Download the reports: [Dashboard coverage](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50108589920/artifacts/17142810697) · [Agent trace coverage](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50108589920/artifacts/17141805934) · [Dataset validator coverage](https://github.com/danteodinga958-collab/Dmoc-intl/actions/runs/50108589920/artifacts/17142070659).
-
-To generate a local report from any project directory:
-
-```bash
-python -m pip install -r requirements-dev.txt
-python -m coverage run --branch --source=. -m unittest discover -s tests -v
-python -m coverage report --show-missing
-python -m coverage html -d htmlcov
+```text
+projects/
+  ai-evaluation-dashboard/
+  dataset-validator/
+  ai-agent-trace-analyzer/
+  inter-annotator-agreement-analyzer/
+docs/
+  media/
+  screenshots/
+  demos/
+.github/workflows/
+scripts/
 ```
 
 ## License
 
-This repository is released under the [MIT License](LICENSE).
-
-## Scope and responsible use
-
-The evaluation dashboard reports scores entered by human reviewers; it is not an autonomous AI judge. The trace analyzer inspects recorded events and does not execute or replay agent actions. An allowlist does not prove that a tool action was safe. The dataset validator checks data quality without silently changing source records. Sample data is fictional and intended for demonstration.
-
-## Maintainer
-
-**Daniel M. Odinga**  
-[GitHub profile](https://github.com/danteodinga958-collab) · [LinkedIn](https://linkedin.com/in/daniel-odinga-6820b9362) · [Download CV (PDF)](docs/Daniel_M_Odinga_CV.pdf)
+Released under the [MIT License](LICENSE).
