@@ -166,13 +166,32 @@ def main() -> int:
                 "AI Agent Trace Analyzer", "python analyzer.py sample_traces.jsonl --policy policy.example.json",
                 trace_output, trace_report,
             )
+            temp_agreement_report = OUTPUT / "sample-agreement-output.json"
+            agreement_dir = ROOT / "projects" / "inter-annotator-agreement-analyzer"
+            agreement_output, agreement_code = run_cli(
+                agreement_dir,
+                [
+                    sys.executable, "analyzer.py", "sample_annotations.csv",
+                    "--report", str(temp_agreement_report),
+                ],
+            )
+            if agreement_code != 0:
+                raise RuntimeError("Inter-Annotator Agreement sample execution failed: " + agreement_output)
+            agreement_report = json.loads(temp_agreement_report.read_text(encoding="utf-8"))
+            render_terminal_capture(
+                page, OUTPUT / "inter-annotator-agreement-cli.png",
+                "Inter-Annotator Agreement Analyzer",
+                "python analyzer.py sample_annotations.csv",
+                agreement_output, agreement_report,
+            )
             browser.close()
 
             # Temporary JSON files are inputs to the capture only; do not keep
             # them alongside the final image assets.
             temp_validator_report.unlink(missing_ok=True)
             temp_trace_report.unlink(missing_ok=True)
-        print("Created three project screenshots in docs/screenshots/.")
+            temp_agreement_report.unlink(missing_ok=True)
+        print("Created four project screenshots in docs/screenshots/.")
         return 0
     finally:
         process.terminate()
