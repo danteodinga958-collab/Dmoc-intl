@@ -1,5 +1,9 @@
 # Inter-Annotator Agreement Analyzer
 
+![Inter-Annotator Agreement Analyzer sample output](../../docs/screenshots/inter-annotator-agreement-cli.png)
+
+**Short walkthrough:** [Watch the MP4 demonstration](../../docs/demos/inter-annotator-agreement-analyzer.mp4) · [View poster](../../docs/demos/inter-annotator-agreement-analyzer-poster.png)
+
 A lightweight Python CLI for comparing two annotators' categorical labels. It reports raw agreement, Cohen's kappa, a confusion matrix, and the items reviewers labeled differently.
 
 ## What it checks
