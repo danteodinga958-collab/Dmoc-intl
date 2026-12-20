@@ -4,6 +4,11 @@
 
 A focused set of Python tools for reviewing AI responses, validating annotation data, inspecting agent executions, and measuring consistency between human reviewers. Each project includes sample inputs, reproducible commands, automated tests, and clearly documented limitations.
 
+## Education
+
+**B.Sc. in Electrical and Electronics Engineering**  
+Colgate University
+
 ## How the projects fit together
 
 ![Architecture of the portfolio projects](docs/media/project-architecture.svg)
