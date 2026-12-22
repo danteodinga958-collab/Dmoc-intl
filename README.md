@@ -9,6 +9,17 @@ A focused set of Python tools for reviewing AI responses, validating annotation 
 **B.Sc. in Electrical and Electronics Engineering**  
 Colgate University
 
+## Graphic design & visual communication
+
+Alongside the engineering projects, this portfolio is being expanded to include a creative-work section covering:
+
+- Church and ministry posters, conference flyers, and fundraising announcements.
+- Promotional banners and event graphics.
+- Social media visuals and digital announcements.
+- Photo editing and visual presentation enhancements.
+
+The [portfolio website](https://danteodinga958-collab.github.io/Dmoc-intl/#design) includes a dedicated section for this work. Selected design examples will be added as gallery assets.
+
 ## How the projects fit together
 
 ![Architecture of the portfolio projects](docs/media/project-architecture.svg)
